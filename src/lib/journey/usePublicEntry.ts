@@ -827,7 +827,10 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   });
 
 
-  const pickMissing = tx('Bitte wähle zuerst aus, worauf sich dein Eintrag bezieht.');
+  // the record the entry is about, named by its field („Bitte wähle zuerst „Lehrkraft“.“) — V2 on 0.0.681: the
+  // generic „worauf sich dein Eintrag bezieht“ told the visitor nothing
+  const pickMissing = spec.shownRef ? tx('Bitte wähle zuerst „{label}“.').replace('{label}', form.titleOf(spec.shownRef))
+    : tx('Bitte wähle zuerst aus, worauf sich dein Eintrag bezieht.');
   // the shown list waits for an answer: the visitor reads which one, at the choice and at a stopped send
   const narrowedBy = (S?.answers ?? [])[0]?.answer;
   const subjectNote = waitsFor ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', form.titleOf(waitsFor))
@@ -933,6 +936,8 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
     clearJourneyDraft(draftKey);
     writeSent(storeKey, null);
     setMemory(null);
+    // V2 on 0.0.681: the last entry's teacher stayed chosen while its instrument was gone
+    setPicked(null);
     setStep(1);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submit, form, storeKey, draftKey]);
