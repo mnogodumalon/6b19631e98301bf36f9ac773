@@ -373,7 +373,7 @@ export function EntnahmenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="artikel">{labelFor('artikel')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="artikel"
-          placeholder="Welcher Artikel?"
+          placeholder=""
           items={lagerartikelListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('lagerartikel', r.fields as Record<string, unknown>) || r.record_id,
@@ -397,7 +397,7 @@ export function EntnahmenDialog({ open, onClose, onSubmit, defaultValues, record
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'menge')}
-          placeholder="z. B. 5"
+          placeholder=""
           value={fields.menge !== undefined ? fields.menge : (computedValues['menge'] ?? '')}
           onChange={e => setFields(f => ({ ...f, menge: clampNumberValue(formEnhancements, 'menge', e.target.value) }))}
         />
@@ -411,7 +411,7 @@ export function EntnahmenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="mitarbeiter">{labelFor('mitarbeiter')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="mitarbeiter"
-          placeholder="Wer entnimmt?"
+          placeholder=""
           items={mitarbeiterListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('mitarbeiter', r.fields as Record<string, unknown>) || r.record_id,
@@ -431,7 +431,7 @@ export function EntnahmenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="entnahmezeitpunkt">{labelFor('entnahmezeitpunkt')}</Label>
         <DatePicker
           id="entnahmezeitpunkt"
-          placeholder="Wann wurde entnommen?"
+          placeholder=""
           mode="datetime"
           value={fields.entnahmezeitpunkt ?? null}
           onChange={v => setFields(f => ({ ...f, entnahmezeitpunkt: v ?? undefined }))}

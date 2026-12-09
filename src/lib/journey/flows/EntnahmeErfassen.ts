@@ -1,7 +1,7 @@
 /**
  * useEntnahmeErfassenFlow — the plumbing of the flow « Entnahme erfassen », generated from the plan.
  *
- * Writes `entnahmen`: asks `artikel`, `menge`, `mitarbeiter`; sets `entnahmezeitpunkt` itself.
+ * Writes `entnahmen`: asks `menge`, `artikel`, `mitarbeiter`; sets `entnahmezeitpunkt` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -108,10 +108,10 @@ function hasValues(form: StepForm): boolean {
 export function useEntnahmeErfassenFlow(options: EntnahmeErfassenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const entnahmen = useStepForm('entnahmen', {
-    fields: ["artikel", "menge", "mitarbeiter"],
-    steps: only(steps, ["artikel", "menge", "mitarbeiter"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["artikel", "menge", "mitarbeiter"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["artikel", "menge", "mitarbeiter"]),
+    fields: ["menge", "artikel", "mitarbeiter"],
+    steps: only(steps, ["menge", "artikel", "mitarbeiter"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["menge", "artikel", "mitarbeiter"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["menge", "artikel", "mitarbeiter"]),
   });
   const forms: EntnahmeErfassenForms = { entnahmen };
   // the editor of a list is not a record of its own: the review and the success

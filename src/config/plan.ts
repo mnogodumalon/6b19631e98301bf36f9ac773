@@ -28,6 +28,10 @@ export const PLAN_SUMMARY = "Die Anwendung verwaltet deine Serviceabteilung in d
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
 export const NOUNS: Record<string, { one: string; many: string }> = {
+  "entnahmen": {
+    "one": "Entnahme",
+    "many": "Entnahmen"
+  },
   "mitarbeiter": {
     "one": "Mitarbeiter",
     "many": "Mitarbeiter"
@@ -35,10 +39,6 @@ export const NOUNS: Record<string, { one: string; many: string }> = {
   "lagerartikel": {
     "one": "Lagerartikel",
     "many": "Lagerartikel"
-  },
-  "entnahmen": {
-    "one": "Entnahme",
-    "many": "Entnahmen"
   }
 };
 

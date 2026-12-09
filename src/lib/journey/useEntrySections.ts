@@ -364,6 +364,8 @@ export interface EntrySubject {
   subjectRef: MutableRefObject<JourneyRecord | null>;
   /** the field whose answer the list still waits for („Bitte zuerst „Instrument“ wählen.“), null when none */
   waitsFor: string | null;
+  /** the visitor's answer leaves no record — said at the choice, the page stays open to change the answer */
+  narrowedAway: boolean;
 }
 
 /** The records an entry page may be about and the one it shows: offered, picked (kept with the draft) or remembered. */
@@ -392,8 +394,13 @@ export function useEntrySubject({ S, records, linkedId, taken, memory, STOCK, fr
     setPickedState(id);
     writeJourneyExtra(draftKey, subjectDraft, id);
   }, [draftKey, subjectDraft]);
-  // a list that waits for an answer is a choice still to come — never „one record shown“, never „nothing here“
-  const needsPick = subjects.length > 1 || Boolean(waitsFor);
+  // V2 on 0.0.680: the answer narrowed the list to nothing (an instrument nobody teaches) — the page stays a form
+  // and says so; before, it closed as „nothing bookable“, the draft kept the answer and the visitor was locked out
+  const narrowedAway = Boolean(S && (S.answers ?? []).length && !waitsFor && subjects.length === 0
+    && records.some(r => holds(r, S, linkedId)));
+  // a list that waits for an answer, or that an answer narrows, is a choice the visitor makes — never „one record
+  // shown“ (V2 on 0.0.680: the only teacher of the instrument was taken silently and the choice vanished)
+  const needsPick = subjects.length > 1 || Boolean(waitsFor) || (S?.answers ?? []).length > 0;
   // what this device sent is recognised without the answers that narrowed the list (they are gone after the send)
   const sentOn = memory?.subject && S ? (subjects.find(r => r.id === memory.subject)
     ?? records.find(r => r.id === memory.subject && holds(r, S, linkedId)) ?? null) : null;
@@ -403,7 +410,7 @@ export function useEntrySubject({ S, records, linkedId, taken, memory, STOCK, fr
       : needsPick ? subjects.find(r => r.id === picked) ?? null : subjects[0] ?? null;
   const subjectRef = useRef<JourneyRecord | null>(subject);
   subjectRef.current = subject;
-  return { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor };
+  return { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor, narrowedAway };
 }
 
 export interface EntryChildren {

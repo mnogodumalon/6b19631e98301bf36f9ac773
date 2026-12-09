@@ -457,7 +457,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
   // the records this page may be about and the one it shows — their own section (A3)
   // the visitor's answers the shown list narrows by — one render behind the choice, like `cond` below
   const [answered, setAnswered] = useState<Record<string, string>>({});
-  const { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor } = useEntrySubject({
+  const { subjects, picked, setPicked, needsPick, remembered, subject, subjectRef, waitsFor, narrowedAway } = useEntrySubject({
     S, records: subjectList.records, linkedId, taken, memory, STOCK, freeOf, draftKey, answers: answered });
   // stage 3: the booked period — its own section (A3): the taken periods, places per period, the waiting list
   const booking = useBookingSection({ port, E, choice: CH.find(c => c.source.kind === 'period') ?? null, records: subjectList.records, subject, subjectRef });
@@ -829,7 +829,10 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
 
   const pickMissing = tx('Bitte wähle zuerst aus, worauf sich dein Eintrag bezieht.');
   // the shown list waits for an answer: the visitor reads which one, at the choice and at a stopped send
-  const subjectNote = waitsFor ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', form.titleOf(waitsFor)) : null;
+  const narrowedBy = (S?.answers ?? [])[0]?.answer;
+  const subjectNote = waitsFor ? tx('Bitte zuerst „{label}“ wählen.').replace('{label}', form.titleOf(waitsFor))
+    : narrowedAway && narrowedBy ? tx('Zu dieser Auswahl bei „{label}“ gibt es gerade nichts. Bitte wähle etwas anderes.').replace('{label}', form.titleOf(narrowedBy))
+      : null;
   // the input steps of the wizard: the record created first, the main record's steps, the children
   const kinds = useMemo<Array<'parent' | 'main' | 'children' | 'also'>>(
     () => [...(P ? ['parent' as const] : []), ...steps.map(() => 'main' as const), ...(C ? ['children' as const] : []),
@@ -958,7 +961,7 @@ export function usePublicEntry({ port, spec, linkedId, draftKey, steps: stepsIn 
         : kidOn && kidOcc.loading && !kidOcc.loaded ? 'loading'
         : S && subjectList.error && !subjectList.loaded ? 'error'
           : remembered ? 'done'
-            : S && subjects.length === 0 && !waitsFor ? 'empty' : 'form';
+            : S && subjects.length === 0 && !waitsFor && !narrowedAway ? 'empty' : 'form';
 
   // F3 (`uncertain` of the view): a counting list (taken slots, places, occupancy) could not be read whole —
   // the sentence to show instead of the form; null while the page can count

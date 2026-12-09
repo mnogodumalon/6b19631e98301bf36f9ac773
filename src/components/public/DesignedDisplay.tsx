@@ -19,7 +19,7 @@ import { PublicCard } from '@/components/PublicShell';
 
 interface WithPort {
   base?: { port: ReadPort | null; linkedId?: string | null };
-  entry?: { form?: { values: Record<string, unknown> } } | null;
+  entry?: { form?: { values: Record<string, unknown> }; spec?: { shownRef?: string | null }; subject?: { id: string } | null } | null;
 }
 
 export function DesignedDisplay({ page, design, entity, inline = false }: { page: WithPort; design: DisplayDesign; entity: string; inline?: boolean }) {
@@ -28,7 +28,9 @@ export function DesignedDisplay({ page, design, entity, inline = false }: { page
   // on a page opened for ONE record of its link the block shows what belongs to that record (`design.per`)
   const linkedId = page.base?.linkedId ?? null;
   // narrowed by the visitor's choice (`design.by`): only the rows of the chosen record; none before the choice
-  const raw = design.by ? page.entry?.form?.values?.[design.by.on] : undefined;
+  const raw = !design.by ? undefined
+    : page.entry?.spec?.shownRef === design.by.on && page.entry?.subject ? page.entry.subject.id   // the chosen record itself
+      : page.entry?.form?.values?.[design.by.on];
   const chosen = typeof raw === 'string' && raw ? (/([0-9a-f]{24})\/?$/.exec(raw)?.[1] ?? raw) : null;
   const records = useMemo(() => {
     const mine = design.per ? list.records.filter(r => fieldRef(r, design.per as string) === linkedId) : list.records;

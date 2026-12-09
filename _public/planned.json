@@ -24,14 +24,14 @@
             "nachname"
           ],
           "scope": "r.v_aktiv == True",
-          "scope_description": "Aktiv ist „true“"
+          "scope_description": "Aktiv ist „True“"
         },
         {
           "entity": "entnahmen",
           "op": "create",
           "fields": [
-            "artikel",
             "menge",
+            "artikel",
             "mitarbeiter"
           ],
           "typed": [

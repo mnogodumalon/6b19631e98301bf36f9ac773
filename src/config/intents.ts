@@ -43,7 +43,7 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/entnahme-erfassen', label: { de: 'Entnahme erfassen', en: 'Record withdrawal' }, icon: IconPackageExport, description: 'Artikel wählen, Menge eingeben und die Entnahme speichern' },
+  { path: '/intents/entnahme-erfassen', label: { de: 'Entnahme erfassen', en: 'Record withdrawal' }, icon: IconPackageExport, description: { de: 'Artikel wählen, Menge eingeben und die Entnahme speichern', en: 'Select item, enter quantity and save the withdrawal' } },
   // </custom:intents>
 ];
 
@@ -63,5 +63,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-09T14:19:31+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

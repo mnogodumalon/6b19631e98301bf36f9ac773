@@ -298,7 +298,7 @@ export function MitarbeiterDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="vorname">{labelFor('vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, vorname: e.target.value }))}
           required
@@ -313,7 +313,7 @@ export function MitarbeiterDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="nachname">{labelFor('nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="nachname"
-          placeholder="z. B. Schmidt"
+          placeholder=""
           value={fields.nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, nachname: e.target.value }))}
           required
@@ -328,7 +328,7 @@ export function MitarbeiterDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="personalnummer">{labelFor('personalnummer')}</Label>
         <Input
           id="personalnummer"
-          placeholder="z. B. MA-1001"
+          placeholder=""
           value={fields.personalnummer ?? ''}
           onChange={e => setFields(f => ({ ...f, personalnummer: e.target.value }))}
         />
@@ -341,7 +341,7 @@ export function MitarbeiterDialog({ open, onClose, onSubmit, defaultValues, reco
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna@firma.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
         />
